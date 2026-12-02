@@ -1,0 +1,72 @@
+{
+  "timeframes": {
+    "major": "4H",
+    "trend": "1H",
+    "setup": "15m",
+    "entry": "5m"
+  },
+  "strategy": {
+    "min_score": 75,
+    "rsi_period": 14,
+    "rsi_divergence_min": 2.0,
+    "ema_fast": 21,
+    "ema_slow": 50,
+    "atr_period": 14,
+    "swing_length": 3,
+    "sweep_lookback": 40,
+    "liquidity_lookback": 120,
+    "reclaim_bars": 2,
+    "max_bars_to_choch": 20,
+    "max_bars_to_retest": 16,
+    "displacement_atr": 1.2,
+    "bos_margin_atr": 0.1,
+    "volume_multiplier": 1.5,
+    "volume_sma": 20,
+    "fvg_min_atr": 0.1,
+    "level_zone_atr": 0.25,
+    "max_entry_distance_atr": 0.5,
+    "sl_buffer_atr": 0.3,
+    "max_sl_atr": 4.0,
+    "max_sl_pct": 4.0,
+    "min_atr_pct": 0.12,
+    "max_atr_pct": 3.0,
+    "tp_min_distance_r": 1.0,
+    "confirm_fresh_bars": 2,
+    "signal_expiry_bars": 4,
+    "max_hold_hours": 48,
+    "move_sl_to_be_after_tp1": true
+  },
+  "risk": {
+    "account_balance": 200.0,
+    "risk_pct": 0.5,
+    "max_risk_pct": 1.0,
+    "daily_max_loss_pct": 2.0,
+    "max_trades_per_day": 3,
+    "max_consecutive_losses": 2,
+    "min_rr": 2.0,
+    "leverage": 5.0,
+    "margin_mode": "isolated",
+    "taker_fee_pct": 0.05,
+    "slippage_pct": 0.02
+  },
+  "scanner": {
+    "watchlist": [
+      "BTC-USDT-SWAP",
+      "ETH-USDT-SWAP",
+      "SOL-USDT-SWAP",
+      "BNB-USDT-SWAP",
+      "XRP-USDT-SWAP",
+      "DOGE-USDT-SWAP"
+    ],
+    "auto_select_top": 0,
+    "scan_interval_sec": 60,
+    "tracker_interval_sec": 10,
+    "min_volume_usd_24h": 20000000,
+    "max_spread_pct": 0.08,
+    "max_24h_range_pct": 25.0,
+    "min_listing_days": 14,
+    "max_abs_funding_pct": 0.3,
+    "signals_enabled": true,
+    "paper_trading": true
+  }
+}

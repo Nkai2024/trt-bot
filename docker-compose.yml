@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: trt
+      POSTGRES_USER: trt
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trt -d trt"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  trt:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://trt:${POSTGRES_PASSWORD}@db:5432/trt
+      DATA_DIR: /data
+    volumes:
+      - trtdata:/data
+    ports:
+      - "${TRT_BIND:-127.0.0.1}:${TRT_PORT:-8000}:8000"
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+
+volumes:
+  pgdata:
+  trtdata:
