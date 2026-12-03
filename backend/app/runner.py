@@ -47,6 +47,9 @@ async def main() -> int:
     failed = False
     try:
         await sc.okx.sync_time()
+        if os.environ.get("TRT_TEST_MESSAGE", "").lower() in ("1", "true"):
+            ok = await sc.telegram.send("✅ TRT BOT GitHub scanner connected.\nScanning OKX every ~5 minutes, even when your PC is off.")
+            log.info("test message sent: %s %s", ok, sc.telegram.last_error or "")
         await sc.scan_once()
         await sc.track_once()
         if sc.last_error:

@@ -3,7 +3,12 @@ name: TRT BOT scanner
 on:
   schedule:
     - cron: "*/5 * * * *"   # every 5 minutes (GitHub may start runs a few minutes late)
-  workflow_dispatch: {}      # "Run workflow" button for a manual scan
+  workflow_dispatch:         # "Run workflow" button for a manual scan
+    inputs:
+      test_message:
+        description: "Send a Telegram test message"
+        type: boolean
+        default: false
 
 concurrency:
   group: trt-scan
@@ -41,6 +46,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TRT_SECRET_KEY: ${{ secrets.TRT_SECRET_KEY }}
+          TRT_TEST_MESSAGE: ${{ inputs.test_message }}
           DISPLAY_TIMEZONE: Africa/Lagos
           DATA_DIR: ./data
           DATABASE_URL: sqlite:///./data/trt.db
